@@ -183,6 +183,8 @@ body[data-gender="women"] .tab-pill { transform: translateX(100%); }
   font-size: 9.5px; font-weight: 800; letter-spacing: .14em; color: #fff;
   background: rgba(22,21,20,.42); backdrop-filter: blur(6px); padding: 5px 9px; border-radius: 999px;
 }
+.ai-badge { text-decoration: none; transition: background .2s; }
+.ai-badge:hover { background: rgba(22,21,20,.7); }
 .noimg .ai-badge { display: none; }
 .look-cap {
   position: absolute; inset: auto 0 0 0; z-index: 1; padding: 64px 18px 18px; color: #fff;

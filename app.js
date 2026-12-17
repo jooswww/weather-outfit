@@ -11,7 +11,8 @@ const state = {
   loc: null,
   data: null,
   selectedDay: null, // null = 지금, 숫자 = daily index
-  sens: Number(localStorage.getItem('sens') || 0),
+  // 체질: -2(추위 매우 많이) ~ +2(더위 매우 많이), 옷차림 단계를 그만큼 이동
+  sens: (() => { const v = Number(localStorage.getItem('sens') || 0); return Math.abs(v) > 2 ? Math.sign(v) : v; })(),
   gender: localStorage.getItem('gender') || 'men',
   fetchedAt: 0,
 };
@@ -230,7 +231,7 @@ function extras(c) {
   if (c.feels <= 0) {
     tips.push(['🧤', '영하권이에요! 목·손·귀를 따뜻하게 하는 소품이 체감온도를 크게 올려줘요.']);
   }
-  if (c.feels > 0 && c.feels <= 5) {
+  if (c.feels > 0 && c.feels <= 5 && state.sens <= 0) {
     tips.push(['🧣', '꽤 추워요. 이너에 히트텍을 입고 머플러를 두르면 훨씬 따뜻해요.']);
   }
   if (c.feels >= 31) {
@@ -305,13 +306,23 @@ function renderOutfit() {
     title = `${dayLabel(dd.time[i], i)} 추천 코디`;
   }
 
-  const adjusted = cond.feels + state.sens;
-  const tier = tierFor(adjusted);
+  // 실제 체감온도 단계에서 체질만큼 단계를 옮김 (더위 → 가볍게, 추위 → 두껍게)
+  const baseTier = tierFor(cond.feels);
+  const baseIdx = TIERS.indexOf(baseTier);
+  const tier = TIERS[Math.min(TIERS.length - 1, Math.max(0, baseIdx - state.sens))];
+  const shifted = tier !== baseTier;
   const { add, tips } = extras(cond);
+  // 추위를 많이 타면 쌀쌀한 날 방한 소품 추가
+  if (state.sens < 0 && cond.feels <= 10) {
+    for (const g of ['men', 'women']) {
+      (add[g].소품 ||= []).push('🔥 핫팩', '🧦 두꺼운 양말');
+      if (state.sens <= -2) (add[g].상의 ||= []).push('🔥 기모 이너');
+    }
+  }
 
   $('outfitTitle').textContent = title;
   const badge = $('levelBadge');
-  badge.textContent = `체감 ${Math.round(cond.feels)}°C → ${tier.label}`;
+  badge.textContent = `체감 ${Math.round(cond.feels)}°C → ${tier.label}${shifted ? ' · 체질 반영' : ''}`;
   badge.style.setProperty('--c', tier.color);
   document.documentElement.style.setProperty('--tier', tier.color);
 
@@ -321,7 +332,7 @@ function renderOutfit() {
   for (const g of ['men', 'women']) {
     const lookEl = $(g + 'Look');
     lookEl.innerHTML = `
-      <figure class="look-photo" data-empty="${g === 'men' ? '🧥' : '👗'}">
+      <figure class="look-photo" data-empty="${g === 'men' ? '🧥' : '👜'}">
         <img src="img/t${idx}-${g}.jpg" alt="${tier.look[g]}" loading="lazy"
              onerror="this.parentNode.classList.add('noimg');this.remove()">
         <span class="ai-badge">AI LOOKBOOK</span>
@@ -337,8 +348,12 @@ function renderOutfit() {
   if (window.Votes) window.Votes.show(idx);
 
   if (state.sens) {
+    const steps = Math.abs(TIERS.indexOf(tier) - baseIdx);
+    const base = baseTier.label.split(' · ')[0];
     tips.unshift([state.sens < 0 ? '🥶' : '🥵',
-      `체질 설정이 반영되어 ${state.sens < 0 ? '한 단계 따뜻하게' : '조금 가볍게'} 추천했어요.`, 'info']);
+      steps
+        ? `${state.sens < 0 ? '추위를 많이 타서' : '더위를 많이 타서'} 원래 단계(${base})보다 ${steps}단계 ${state.sens < 0 ? '두껍게' : '가볍게'} 추천했어요.`
+        : `이미 ${state.sens < 0 ? '가장 따뜻한' : '가장 가벼운'} 단계라 그대로 추천했어요.`, 'info']);
   }
   $('tips').innerHTML = tips
     .map(([e, t, cls]) => `<div class="tip ${cls || ''}"><span class="e">${e}</span><p>${t}</p></div>`)

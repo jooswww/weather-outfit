@@ -248,12 +248,12 @@ function socialLinks(tier, g, cond) {
   else if (cond.kind === 'snow') q = q.replace('코디', '눈오는날 코디');
   const pinQ = encodeURIComponent(`${year} ${q} ${tier.trend[g][0].replace('#', '')}`);
   const insTag = encodeURIComponent((g === 'men' ? '남자' : '여자') + tier.search.tag);
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   return `<div class="social">
-      <span class="social-title">📲 지금 유행하는 실제 코디 보기</span>
       <a class="sbtn pin" href="https://www.pinterest.co.kr/search/pins/?q=${pinQ}" target="_blank" rel="noopener">
-        <b>P</b> 핀터레스트</a>
+        <span class="sico">P</span>핀터레스트${arrow}</a>
       <a class="sbtn ins" href="https://www.instagram.com/explore/tags/${insTag}/" target="_blank" rel="noopener"
-        title="#${decodeURIComponent(insTag)}"><b>◎</b> 인스타그램</a>
+        title="#${decodeURIComponent(insTag)}"><span class="sico">◎</span>인스타그램${arrow}</a>
     </div>`;
 }
 
@@ -312,7 +312,8 @@ function renderOutfit() {
   $('outfitTitle').textContent = title;
   const badge = $('levelBadge');
   badge.textContent = `체감 ${Math.round(cond.feels)}°C → ${tier.label}`;
-  badge.style.background = tier.color;
+  badge.style.setProperty('--c', tier.color);
+  document.documentElement.style.setProperty('--tier', tier.color);
 
   renderItems($('menItems'), tier.men, add.men);
   renderItems($('womenItems'), tier.women, add.women);
@@ -323,20 +324,24 @@ function renderOutfit() {
       <figure class="look-photo" data-empty="${g === 'men' ? '🧥' : '👗'}">
         <img src="img/t${idx}-${g}.jpg" alt="${tier.look[g]}" loading="lazy"
              onerror="this.parentNode.classList.add('noimg');this.remove()">
-        <figcaption>AI 생성 룩북 이미지</figcaption>
+        <span class="ai-badge">AI LOOKBOOK</span>
+        <figcaption class="look-cap">
+          <span class="look-g">${g === 'men' ? 'MEN' : 'WOMEN'}</span>
+          <p class="look-name">${tier.look[g]}</p>
+          <div class="tags">${tier.trend[g].map((t) => `<span>${t}</span>`).join('')}</div>
+        </figcaption>
       </figure>
-      <div class="look-text"><b>✨ 2026-27 트렌드 추천 룩</b>${tier.look[g]}
-        <div class="tags">${tier.trend[g].map((t) => `<span>${t}</span>`).join('')}</div>
-      </div>
-      ${socialLinks(tier, g, cond)}`;
+      ${socialLinks(tier, g, cond)}
+      <div class="vote" data-g="${g}"></div>`;
   }
+  if (window.Votes) window.Votes.show(idx);
 
   if (state.sens) {
     tips.unshift([state.sens < 0 ? '🥶' : '🥵',
       `체질 설정이 반영되어 ${state.sens < 0 ? '한 단계 따뜻하게' : '조금 가볍게'} 추천했어요.`, 'info']);
   }
   $('tips').innerHTML = tips
-    .map(([e, t, cls]) => `<div class="tip ${cls || ''}"><span class="e">${e}</span><span>${t}</span></div>`)
+    .map(([e, t, cls]) => `<div class="tip ${cls || ''}"><span class="e">${e}</span><p>${t}</p></div>`)
     .join('');
 
   $('guide').innerHTML = TIERS.map((t) => {
@@ -345,7 +350,9 @@ function renderOutfit() {
       .filter((v, k, a) => a.indexOf(v) === k)
       .slice(0, 5)
       .join(', ');
-    return `<li class="${t === tier ? 'cur' : ''}"><b style="color:${t.color}">${t.label.split(' · ')[0]}</b><span>${items}</span></li>`;
+    const [range, name] = t.label.split(' · ');
+    return `<li class="${t === tier ? 'cur' : ''}" style="--c:${t.color}"><span class="g-dot"></span>
+      <b>${range}</b><em>${name}</em><span class="g-items">${items}</span></li>`;
   }).join('');
 
   document.querySelectorAll('.daily li').forEach((li) => {
@@ -379,12 +386,13 @@ function renderWeather() {
 
   document.body.className = 'theme-' + (!cur.is_day && (wi.kind === 'clear' || wi.kind === 'cloud') ? 'night' : wi.kind);
 
-  $('place').textContent = '📍 ' + state.loc.name;
+  $('place').textContent = state.loc.name;
+  $('today').textContent = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
   $('updated').textContent = `${new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} 업데이트`;
   $('nowIcon').textContent = wi.icon;
   $('nowTemp').textContent = Math.round(cur.temperature_2m);
   $('nowDesc').textContent = wi.desc;
-  $('feels').textContent = Math.round(cur.apparent_temperature) + '°';
+  $('feels').textContent = Math.round(cur.apparent_temperature) + '°C';
   $('hilo').textContent = `${Math.round(d.daily.temperature_2m_max[0])}° / ${Math.round(d.daily.temperature_2m_min[0])}°`;
   $('humid').textContent = cur.relative_humidity_2m + '%';
   $('wind').textContent = cur.wind_speed_10m.toFixed(1) + 'm/s';
@@ -539,6 +547,7 @@ function setGender(g) {
   state.gender = g;
   localStorage.setItem('gender', g);
   $('outfitGrid').dataset.active = g;
+  document.body.dataset.gender = g;
   document.querySelectorAll('.gender-tabs .tab').forEach((b) => b.classList.toggle('active', b.dataset.g === g));
 }
 

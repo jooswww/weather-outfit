@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b82f6" />
+  <title>오늘 뭐 입지? · 날씨 맞춤 코디</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-clear">
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">👕</span>
+      <div>
+        <h1>오늘 뭐 입지?</h1>
+        <p class="sub">실시간 날씨 맞춤 남녀 코디</p>
+      </div>
+    </div>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="도시 검색 (예: 서울, 부산, Tokyo)" />
+      <button type="button" id="locBtn" title="현재 위치">📍</button>
+      <ul id="searchResults" class="search-results" hidden></ul>
+    </form>
+  </header>
+
+  <main class="layout">
+    <!-- 날씨 영역 -->
+    <section class="col-weather">
+      <article class="card now" id="nowCard">
+        <div class="now-head">
+          <div>
+            <div class="place" id="place">위치 확인 중…</div>
+            <div class="updated" id="updated"></div>
+          </div>
+          <button class="icon-btn" id="refreshBtn" title="새로고침">⟳</button>
+        </div>
+        <div class="now-main">
+          <div class="now-icon" id="nowIcon">⏳</div>
+          <div>
+            <div class="now-temp"><span id="nowTemp">--</span><small>°C</small></div>
+            <div class="now-desc" id="nowDesc">날씨 불러오는 중</div>
+          </div>
+        </div>
+        <div class="now-stats">
+          <div><span>체감</span><b id="feels">--</b></div>
+          <div><span>최고/최저</span><b id="hilo">--</b></div>
+          <div><span>습도</span><b id="humid">--</b></div>
+          <div><span>바람</span><b id="wind">--</b></div>
+          <div><span>강수확률</span><b id="pop">--</b></div>
+          <div><span>자외선</span><b id="uv">--</b></div>
+        </div>
+      </article>
+
+      <article class="card hourly-card">
+        <h2>시간별 예보</h2>
+        <div class="hourly" id="hourly"></div>
+      </article>
+
+      <article class="card daily-card">
+        <h2>주간 예보 <small class="hint">날짜를 누르면 그날 코디를 보여드려요</small></h2>
+        <ul class="daily" id="daily"></ul>
+      </article>
+    </section>
+
+    <!-- 코디 영역 -->
+    <section class="col-outfit">
+      <article class="card outfit-card">
+        <div class="outfit-head">
+          <div>
+            <h2 id="outfitTitle">지금 추천 코디</h2>
+            <div class="level" id="levelBadge">--</div>
+          </div>
+          <div class="sens">
+            <label for="sensSel">내 체질</label>
+            <select id="sensSel">
+              <option value="-3">추위 많이 탐 🥶</option>
+              <option value="0" selected>보통 🙂</option>
+              <option value="3">더위 많이 탐 🥵</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gender-tabs" role="tablist">
+          <button class="tab active" data-g="men" role="tab">🙋‍♂️ 남자 코디</button>
+          <button class="tab" data-g="women" role="tab">🙋‍♀️ 여자 코디</button>
+        </div>
+
+        <div class="outfit-grid" id="outfitGrid" data-active="men">
+          <div class="outfit-col" data-g="men">
+            <h3>🙋‍♂️ 남자</h3>
+            <div class="items" id="menItems"></div>
+            <div class="look" id="menLook"></div>
+          </div>
+          <div class="outfit-col" data-g="women">
+            <h3>🙋‍♀️ 여자</h3>
+            <div class="items" id="womenItems"></div>
+            <div class="look" id="womenLook"></div>
+          </div>
+        </div>
+
+        <div class="tips" id="tips"></div>
+      </article>
+
+      <article class="card guide-card">
+        <h2>기온별 옷차림 가이드</h2>
+        <ul class="guide" id="guide"></ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 10분마다 자동 갱신
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

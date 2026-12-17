@@ -1,0 +1,215 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --card: rgba(255, 255, 255, 0.82);
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #3b82f6;
+  --radius: 20px;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+.bg {
+  position: fixed; inset: 0; z-index: -1;
+  transition: background 0.8s;
+  background: linear-gradient(160deg, #60a5fa, #a5f3fc);
+}
+.theme-clear .bg  { background: linear-gradient(160deg, #3b82f6 0%, #60a5fa 45%, #fde68a 100%); }
+.theme-cloud .bg  { background: linear-gradient(160deg, #64748b 0%, #94a3b8 50%, #e2e8f0 100%); }
+.theme-rain .bg   { background: linear-gradient(160deg, #1e3a8a 0%, #475569 55%, #94a3b8 100%); }
+.theme-snow .bg   { background: linear-gradient(160deg, #93c5fd 0%, #e0f2fe 55%, #ffffff 100%); }
+.theme-storm .bg  { background: linear-gradient(160deg, #111827 0%, #374151 55%, #6b7280 100%); }
+.theme-night .bg  { background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); }
+
+/* ---------- 상단바 ---------- */
+.topbar {
+  max-width: 1200px; margin: 0 auto;
+  padding: 20px 20px 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.logo { font-size: 40px; }
+.brand h1 { font-size: 24px; font-weight: 800; }
+.brand .sub { font-size: 13px; opacity: 0.9; }
+
+.search { position: relative; display: flex; gap: 8px; width: 380px; max-width: 100%; }
+.search input {
+  flex: 1; padding: 12px 16px; border: none; border-radius: 999px;
+  font-size: 15px; background: rgba(255,255,255,.92); box-shadow: var(--shadow); outline: none;
+}
+.search input:focus { box-shadow: 0 0 0 3px rgba(59,130,246,.45), var(--shadow); }
+.search button {
+  width: 46px; border: none; border-radius: 50%; font-size: 20px; cursor: pointer;
+  background: rgba(255,255,255,.92); box-shadow: var(--shadow);
+}
+.search-results {
+  position: absolute; top: 52px; left: 0; right: 54px; z-index: 20;
+  list-style: none; background: #fff; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden;
+}
+.search-results li { padding: 11px 16px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f1f5f9; }
+.search-results li:hover, .search-results li.sel { background: #eff6ff; }
+.search-results li small { color: var(--muted); margin-left: 6px; }
+
+/* ---------- 레이아웃 ---------- */
+.layout {
+  max-width: 1200px; margin: 0 auto; padding: 12px 20px 20px;
+  display: grid; grid-template-columns: 400px 1fr; gap: 20px; align-items: start;
+}
+.col-weather, .col-outfit { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+body { overflow-x: hidden; }
+.card {
+  min-width: 0;
+  background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+}
+.card h2 { font-size: 17px; margin-bottom: 14px; }
+.hint { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+/* ---------- 현재 날씨 ---------- */
+.now-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.place { font-size: 18px; font-weight: 700; }
+.updated { font-size: 12px; color: var(--muted); }
+.icon-btn {
+  border: none; background: rgba(0,0,0,.06); width: 38px; height: 38px; border-radius: 50%;
+  font-size: 20px; cursor: pointer; transition: transform .4s;
+}
+.icon-btn.spin { transform: rotate(360deg); }
+.now-main { display: flex; align-items: center; gap: 18px; margin: 12px 0 16px; }
+.now-icon { font-size: 72px; line-height: 1; }
+.now-temp { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+.now-temp small { font-size: 24px; font-weight: 600; margin-left: 2px; letter-spacing: 0; }
+.now-desc { font-size: 16px; color: var(--muted); margin-top: 6px; }
+.now-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.now-stats div { background: rgba(255,255,255,.7); border-radius: 12px; padding: 10px; text-align: center; }
+.now-stats span { display: block; font-size: 12px; color: var(--muted); }
+.now-stats b { font-size: 15px; }
+
+/* ---------- 시간별 ---------- */
+.hourly { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+.hourly::-webkit-scrollbar { height: 6px; }
+.hourly::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 3px; }
+.hour {
+  flex: 0 0 64px; text-align: center; background: rgba(255,255,255,.7); border-radius: 14px;
+  padding: 10px 4px; scroll-snap-align: start;
+}
+.hour .t { font-size: 12px; color: var(--muted); }
+.hour .i { font-size: 24px; margin: 4px 0; }
+.hour .v { font-weight: 700; }
+.hour .p { font-size: 11px; color: #2563eb; min-height: 15px; }
+
+/* ---------- 주간 ---------- */
+.daily { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.daily li {
+  display: grid; grid-template-columns: 64px 32px 44px 1fr; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 12px; cursor: pointer; transition: background .2s;
+}
+.daily li:hover { background: rgba(255,255,255,.7); }
+.daily li.active { background: #dbeafe; box-shadow: inset 0 0 0 2px var(--accent); }
+.daily .d { font-weight: 600; font-size: 14px; }
+.daily .i { font-size: 22px; }
+.daily .p { font-size: 12px; color: #2563eb; }
+.daily .range { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.daily .bar { flex: 1; height: 6px; background: rgba(0,0,0,.08); border-radius: 3px; position: relative; }
+.daily .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #60a5fa, #f97316); }
+.daily .lo { color: var(--muted); width: 32px; text-align: right; }
+.daily .hi { font-weight: 700; width: 32px; }
+
+/* ---------- 코디 ---------- */
+.outfit-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.outfit-head h2 { margin-bottom: 6px; font-size: 20px; }
+.level {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: var(--accent); color: #fff;
+}
+.sens { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sens select { padding: 7px 10px; border-radius: 10px; border: 1px solid #e5e7eb; font-size: 13px; background: #fff; }
+
+.gender-tabs { display: none; margin: 16px 0 4px; background: rgba(0,0,0,.06); border-radius: 14px; padding: 4px; }
+.gender-tabs .tab {
+  flex: 1; border: none; background: transparent; padding: 10px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; cursor: pointer; color: var(--muted);
+}
+.gender-tabs .tab.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+
+.outfit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.outfit-col { background: rgba(255,255,255,.65); border-radius: 16px; padding: 16px; }
+.outfit-col[data-g="men"] h3 { color: #2563eb; }
+.outfit-col[data-g="women"] h3 { color: #db2777; }
+.outfit-col h3 { font-size: 16px; margin-bottom: 12px; }
+.items { display: flex; flex-direction: column; gap: 10px; }
+.item-row { display: flex; gap: 10px; align-items: flex-start; }
+.item-row .cat {
+  flex: 0 0 52px; font-size: 12px; font-weight: 700; color: var(--muted);
+  padding-top: 7px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 999px;
+  background: #fff; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.07);
+}
+.chip.extra { background: #fef3c7; }
+.look {
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px;
+  background: linear-gradient(135deg, rgba(59,130,246,.1), rgba(236,72,153,.1));
+}
+.look b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+
+.tips { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.tip { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: #fff7ed; font-size: 14px; }
+.tip.info { background: #eff6ff; }
+.tip .e { font-size: 18px; }
+
+.guide { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.guide li { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 8px 12px; border-radius: 10px; font-size: 13px; }
+.guide li b { font-size: 13px; }
+.guide li.cur { background: #dbeafe; box-shadow: inset 0 0 0 2px var(--accent); }
+
+.foot { text-align: center; color: rgba(255,255,255,.9); font-size: 12px; padding: 10px 0 30px; text-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.foot a { color: inherit; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: rgba(17,24,39,.9); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 50;
+}
+
+/* 다크 테마(밤/폭풍)에서 상단 글씨 */
+.theme-night .foot, .theme-storm .foot { color: #e5e7eb; }
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  /* 현재 날씨 → 코디 → 시간별 → 주간 → 가이드 순으로 재배치 */
+  .col-weather, .col-outfit { display: contents; }
+  .now { order: 1; } .outfit-card { order: 2; } .hourly-card { order: 3; }
+  .daily-card { order: 4; } .guide-card { order: 5; }
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 640px) {
+  .topbar { flex-direction: column; align-items: stretch; padding: 16px 14px 4px; gap: 12px; }
+  .brand h1 { font-size: 20px; }
+  .logo { font-size: 32px; }
+  .search { width: 100%; }
+  .layout { padding: 10px 14px 16px; gap: 14px; }
+  .col-weather, .col-outfit { gap: 14px; }
+  .card { padding: 16px; border-radius: 18px; }
+
+  .now-icon { font-size: 56px; }
+  .now-temp { font-size: 48px; }
+  .now-stats { gap: 6px; }
+  .now-stats div { padding: 8px 4px; }
+
+  .gender-tabs { display: flex; }
+  .outfit-grid { grid-template-columns: 1fr; }
+  .outfit-col h3 { display: none; }
+  .outfit-grid[data-active="men"] .outfit-col[data-g="women"],
+  .outfit-grid[data-active="women"] .outfit-col[data-g="men"] { display: none; }
+
+  .sens { width: 100%; justify-content: space-between; }
+  .guide li { grid-template-columns: 72px 1fr; }
+}

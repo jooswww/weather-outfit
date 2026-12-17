@@ -54,6 +54,7 @@ const TIERS = [
     },
     look: { men: '시어 캠프셔츠 + 화이트 나시 + 아쿠아 린넨 버뮤다 + 오픈토 샌들', women: '화이트 크로셰 나시 + 프린지 스커트 + 스트랩 샌들 + 아쿠아 라피아백' },
     trend: { men: ['#시어셔츠', '#오픈토샌들', '#아쿠아컬러'], women: ['#크로셰', '#프린지', '#올화이트'] },
+    search: { men: '한여름 남자 코디', women: '한여름 여자 코디', tag: '여름코디' },
   },
   {
     min: 23, label: '23~27°C · 더움', color: '#f97316',
@@ -69,6 +70,7 @@ const TIERS = [
     },
     look: { men: '크림 니트 폴로 + 스톤 와이드 치노 + 피셔맨 샌들', women: '아쿠아 반팔 셔츠 + 무릎길이 플리츠 스커트 + 발레플랫' },
     trend: { men: ['#니트폴로', '#와이드치노', '#뉴트럴톤'], women: ['#무릎스커트', '#아쿠아컬러', '#발레플랫'] },
+    search: { men: '초여름 남자 코디', women: '초여름 여자 코디', tag: '여름코디' },
   },
   {
     min: 20, label: '20~22°C · 선선', color: '#eab308',
@@ -86,6 +88,7 @@ const TIERS = [
     },
     look: { men: '옥스포드 셔츠 + 어깨에 두른 가디건 + 투턱 와이드 슬랙스 + 스웨이드 로퍼', women: '포인텔 니트 가디건 + 버터옐로 A라인 스커트 + 발레플랫' },
     trend: { men: ['#숄더가디건', '#투턱슬랙스', '#프레피'], women: ['#오픈워크니트', '#버터옐로', '#스커트룩'] },
+    search: { men: '봄 남자 셔츠 코디', women: '봄 여자 가디건 코디', tag: '봄코디' },
   },
   {
     min: 17, label: '17~19°C · 쌀쌀', color: '#84cc16',
@@ -103,6 +106,7 @@ const TIERS = [
     },
     look: { men: '브라운 쿼터집 니트 + 연청 스트레이트 데님 + 스웨이드 스니커즈', women: '초콜릿 브라운 가디건 + 와이드 데님 + 스웨이드 로퍼 + 캔버스 토트' },
     trend: { men: ['#쿼터집', '#그래놀라코어', '#브라운'], women: ['#그래놀라코어', '#초콜릿브라운', '#와이드데님'] },
+    search: { men: '가을 남자 니트 코디', women: '가을 여자 니트 코디', tag: '가을코디' },
   },
   {
     min: 12, label: '12~16°C · 서늘', color: '#22c55e',
@@ -120,6 +124,7 @@ const TIERS = [
     },
     look: { men: '블랙 레더 블루종 + 그레이 후디 + 생지 데님 + 첼시부츠', women: '방수 트렌치코트 + 버건디 니트 + 스트레이트 진 + 로퍼' },
     trend: { men: ['#레더자켓', '#후디레이어드', '#첼시부츠'], women: ['#방수트렌치', '#버건디', '#클래식'] },
+    search: { men: '가을 남자 자켓 코디', women: '가을 여자 트렌치코트 코디', tag: '가을코디' },
   },
   {
     min: 9, label: '9~11°C · 추움', color: '#06b6d4',
@@ -137,6 +142,7 @@ const TIERS = [
     },
     look: { men: '왁스드 코튼 필드자켓 + 피셔맨 니트 + 울 팬츠 + 레이스업 부츠', women: '블랙 레더자켓 + 레드 니트 + 미디 스커트 + 니하이 부츠' },
     trend: { men: ['#왁스드자켓', '#피셔맨니트', '#헤리티지'], women: ['#레드니트', '#레더자켓', '#빅부츠'] },
+    search: { men: '늦가을 남자 코디', women: '늦가을 여자 코디', tag: '가을코디' },
   },
   {
     min: 5, label: '5~8°C · 많이 추움', color: '#3b82f6',
@@ -156,6 +162,7 @@ const TIERS = [
     },
     look: { men: '블랙 롱 오버코트 + 퍼넬넥 니트 + 와이드 울 팬츠 + 머플러', women: '퍼 칼라 카멜 코트 + 퍼플 터틀넥 + 울 와이드 팬츠 + 오페라 장갑' },
     trend: { men: ['#포엣코어', '#롱코트', '#퍼넬넥'], women: ['#퍼트리밍', '#퍼플니트', '#오페라장갑'] },
+    search: { men: '겨울 남자 코트 코디', women: '겨울 여자 코트 코디', tag: '겨울코디' },
   },
   {
     min: -100, label: '4°C 이하 · 한겨울', color: '#6366f1',
@@ -175,6 +182,7 @@ const TIERS = [
     },
     look: { men: '블랙 롱패딩 + 쿼터집 니트 + 와이드 데님 + 비니·머플러', women: '아이보리 롱패딩 + 브라운 퍼 머플러 + 퍼 햇 + 무톤 부츠' },
     trend: { men: ['#롱패딩', '#쿼터집', '#방한레이어드'], women: ['#밤비코어', '#퍼머플러', '#퍼부츠'] },
+    search: { men: '한겨울 남자 패딩 코디', women: '한겨울 여자 패딩 코디', tag: '겨울코디' },
   },
 ];
 const CAT_ORDER = ['아우터', '상의', '하의', '신발', '소품'];
@@ -230,6 +238,23 @@ function extras(c) {
   }
   if (!tips.length) tips.push(['😊', '외출하기 좋은 날씨예요. 기본 코디로 충분해요!', 'info']);
   return { add, tips };
+}
+
+/* ---------- 인스타그램·핀터레스트 실시간 코디 링크 ---------- */
+function socialLinks(tier, g, cond) {
+  const year = new Date().getFullYear();
+  let q = tier.search[g];
+  if (cond.kind === 'rain' || cond.kind === 'storm' || cond.pop >= 60) q = q.replace('코디', '비오는날 코디');
+  else if (cond.kind === 'snow') q = q.replace('코디', '눈오는날 코디');
+  const pinQ = encodeURIComponent(`${year} ${q} ${tier.trend[g][0].replace('#', '')}`);
+  const insTag = encodeURIComponent((g === 'men' ? '남자' : '여자') + tier.search.tag);
+  return `<div class="social">
+      <span class="social-title">📲 지금 유행하는 실제 코디 보기</span>
+      <a class="sbtn pin" href="https://www.pinterest.co.kr/search/pins/?q=${pinQ}" target="_blank" rel="noopener">
+        <b>P</b> 핀터레스트</a>
+      <a class="sbtn ins" href="https://www.instagram.com/explore/tags/${insTag}/" target="_blank" rel="noopener"
+        title="#${decodeURIComponent(insTag)}"><b>◎</b> 인스타그램</a>
+    </div>`;
 }
 
 /* ---------- 렌더 ---------- */
@@ -302,7 +327,8 @@ function renderOutfit() {
       </figure>
       <div class="look-text"><b>✨ 2026-27 트렌드 추천 룩</b>${tier.look[g]}
         <div class="tags">${tier.trend[g].map((t) => `<span>${t}</span>`).join('')}</div>
-      </div>`;
+      </div>
+      ${socialLinks(tier, g, cond)}`;
   }
 
   if (state.sens) {

@@ -443,3 +443,45 @@ body { font-size: 16.5px; line-height: 1.65; letter-spacing: -0.015em; }
   .sbtn { font-size: 13px; padding: 10px 6px; justify-content: center; }
   .sico { width: 22px; height: 22px; font-size: 12px; }
 }
+
+/* ---------- 쇼핑 바로가기 ---------- */
+.social.shop { margin-top: 4px; }
+.abl .sico { background: #ff3f6c; }
+.c29 .sico { background: #111; font-size: 11px; letter-spacing: -.04em; }
+.cpg .sico { background: linear-gradient(135deg, #e52528 0 33%, #f7a823 33% 66%, #2a9cd8 66%); }
+
+/* ---------- 음식 뽑기 ---------- */
+.food { margin-top: 0; }
+.food-body { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+.food-card {
+  display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 22px;
+  background: linear-gradient(135deg, #fff6e9, #fdeee8); border: 1px solid var(--line);
+}
+.food-card.pop { animation: foodPop .45s cubic-bezier(.2,1.6,.4,1); }
+.food-card.rolling .food-emo { animation: foodShake .12s linear infinite; }
+@keyframes foodPop { 0% { transform: scale(.94); } 100% { transform: scale(1); } }
+@keyframes foodShake { 50% { transform: translateY(-4px) rotate(-6deg); } }
+.food-emo { font-size: 64px; line-height: 1; width: 84px; text-align: center; }
+.food-name { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+.food-why { margin: 4px 0 8px; font-size: 16px; color: var(--ink-2, #2e2c29); }
+.food-map { font-size: 14.5px; font-weight: 700; color: #c2410c; text-decoration: none; }
+.food-map:hover { text-decoration: underline; }
+.food-btn {
+  border: none; cursor: pointer; border-radius: 999px; padding: 18px 28px; font: inherit;
+  font-size: 17px; font-weight: 800; color: #fff; background: var(--ink); white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15); transition: transform .15s;
+}
+.food-btn:hover { transform: translateY(-2px); }
+.food-btn:disabled { opacity: .6; cursor: wait; }
+.food-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.food-chips span { font-size: 14.5px; padding: 6px 12px; border-radius: 999px; background: #efebe4; color: var(--muted); }
+.food-chips span.on { background: var(--ink); color: #fff; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .food-body { grid-template-columns: 1fr; }
+  .food-card { padding: 18px; gap: 14px; }
+  .food-emo { font-size: 52px; width: 64px; }
+  .food-name { font-size: 25px; }
+  .food-btn { width: 100%; }
+  .food-chips span { font-size: 13.5px; }
+}

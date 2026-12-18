@@ -292,7 +292,23 @@ function galleryHTML(g) {
       </figcaption>
     </figure>
     ${many ? `<div class="thumbs">${list.map((q, k) =>
-      `<button class="thumb ${k === i ? 'on' : ''}" data-k="${k}" aria-label="${k + 1}번 사진"><img src="${q.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+      `<button class="thumb ${k === i ? 'on' : ''}" data-k="${k}" aria-label="${k + 1}번 사진"><img src="${q.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    ${shopLinks(g, p)}`;
+}
+
+/* ---------- 지금 보는 코디 바로 쇼핑 (에이블리·29CM·쿠팡) ---------- */
+function shopLinks(g, p) {
+  const who = g === 'men' ? '남자' : '여자';
+  const item = (p.tags && p.tags[0] ? p.tags[0] : p.name).replace(/^#/, '');
+  const q = `${who} ${item}`;
+  const e = encodeURIComponent(q);
+  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  return `<div class="social shop" title="'${q}' 검색">
+      <a class="sbtn abl" href="https://m.a-bly.com/search?keyword=${e}" target="_blank" rel="noopener"><span class="sico">a</span>에이블리${arrow}</a>
+      <a class="sbtn c29" href="https://www.29cm.co.kr/store/search?keyword=${e}" target="_blank" rel="noopener"><span class="sico">29</span>29CM${arrow}</a>
+      <a class="sbtn cpg" href="https://www.coupang.com/np/search?q=${e}" target="_blank" rel="noopener"><span class="sico">C</span>쿠팡${arrow}</a>
+    </div>
+    <p class="social-q">‘${q}’ 바로 쇼핑하기</p>`;
 }
 
 function showPhoto(g, k) {
@@ -386,6 +402,7 @@ function renderOutfit() {
       <div class="vote" data-g="${g}"></div>`;
   }
   if (window.Votes) window.Votes.show(idx);
+  if (window.Food) window.Food.show(cond);
 
   if (state.sens) {
     const steps = Math.abs(TIERS.indexOf(tier) - baseIdx);

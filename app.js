@@ -269,7 +269,7 @@ const gallery = { men: { key: '', i: 0, list: [] }, women: { key: '', i: 0, list
 function lookPhotos(idx, g, tier) {
   const list = (window.LOOKBOOK || {})[`t${idx}-${g}`];
   if (list && list.length) {
-    return list.map((p, k) => ({ src: `img/t${idx}-${g}-${k + 1}.jpg`, id: p.id, name: p.name, tags: p.tags || tier.trend[g] }));
+    return list.map((p, k) => ({ src: p.src || `img/t${idx}-${g}-${k + 1}.jpg`, id: p.id, name: p.name, tags: p.tags || tier.trend[g] }));
   }
   return [{ src: `img/t${idx}-${g}.jpg`, id: PHOTOS[`t${idx}-${g}`], name: tier.look[g], tags: tier.trend[g] }];
 }

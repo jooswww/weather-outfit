@@ -114,13 +114,13 @@ const TIERS = [
     men: {
       상의: ['🧶 니트', '👔 셔츠 + 니트 레이어드'],
       하의: ['👖 청바지', '👖 면바지'],
-      아우터: ['🧥 자켓', '🧥 야상', '🧥 블루종'],
+      아우터: ['🧥 얇은 발마칸 코트', '🧥 레더 자켓', '🧥 블루종'],
       신발: ['👟 스니커즈', '👞 첼시부츠'],
     },
     women: {
       상의: ['🧶 니트', '👚 셔츠 + 니트 베스트'],
       하의: ['👖 청바지', '🧦 스타킹 + 스커트'],
-      아우터: ['🧥 트렌치코트', '🧥 자켓'],
+      아우터: ['🧥 트렌치코트', '🧥 발마칸 코트', '🧥 자켓'],
       신발: ['🥿 로퍼', '👢 앵클부츠'],
     },
     look: { men: '레더 자켓 + 화이트 후디 + 베이지 팬츠 + 부츠', women: '카멜 트렌치코트 + 화이트 팬츠 + 앵클부츠' },
@@ -132,13 +132,13 @@ const TIERS = [
     men: {
       상의: ['🧶 니트', '👕 기모 맨투맨'],
       하의: ['👖 청바지', '👖 기모 바지'],
-      아우터: ['🧥 트렌치코트', '🧥 야상', '🧥 점퍼'],
+      아우터: ['🧥 발마칸 코트', '🧥 하이넥 코트', '🧥 트렌치코트'],
       신발: ['👟 스니커즈', '👞 워커'],
     },
     women: {
       상의: ['🧶 니트', '👕 기모 맨투맨'],
       하의: ['👖 청바지', '🦵 레깅스 + 스커트'],
-      아우터: ['🧥 트렌치코트', '🧥 가죽자켓'],
+      아우터: ['🧥 발마칸 코트', '🧥 하이넥 코트', '🧥 가죽자켓'],
       신발: ['👢 앵클부츠', '🥿 로퍼'],
     },
     look: { men: '차콜 트렌치코트 + 선글라스', women: '블랙 레더자켓 + 레드 니트' },
@@ -150,14 +150,14 @@ const TIERS = [
     men: {
       상의: ['🧶 두꺼운 니트', '🔥 히트텍(내복)'],
       하의: ['👖 기모 청바지', '👖 울 슬랙스'],
-      아우터: ['🧥 울 코트', '🧥 가죽자켓', '🧥 숏패딩'],
+      아우터: ['🧥 하이넥 울코트', '🧥 발마칸 울코트', '🧥 숏패딩'],
       신발: ['👞 워커', '👟 스니커즈'],
       소품: ['🧣 머플러'],
     },
     women: {
       상의: ['🧶 두꺼운 니트', '🔥 히트텍'],
       하의: ['🧦 기모 스타킹', '👖 기모 청바지'],
-      아우터: ['🧥 울 코트', '🧥 무스탕'],
+      아우터: ['🧥 하이넥 울코트', '🧥 발마칸 울코트', '🧥 무스탕'],
       신발: ['👢 앵클부츠', '👢 롱부츠'],
       소품: ['🧣 머플러'],
     },
@@ -245,20 +245,62 @@ function extras(c) {
 }
 
 /* ---------- 인스타그램·핀터레스트 실시간 코디 링크 ---------- */
+const SEASON = ['여름', '여름', '봄', '가을', '가을', '늦가을', '겨울', '겨울'];
 function socialLinks(tier, g, cond) {
-  const year = new Date().getFullYear();
-  let q = tier.search[g];
-  if (cond.kind === 'rain' || cond.kind === 'storm' || cond.pop >= 60) q = q.replace('코디', '비오는날 코디');
-  else if (cond.kind === 'snow') q = q.replace('코디', '눈오는날 코디');
-  const pinQ = encodeURIComponent(`${year} ${q} ${tier.trend[g][0].replace('#', '')}`);
-  const insTag = encodeURIComponent((g === 'men' ? '남자' : '여자') + tier.search.tag);
+  const who = g === 'men' ? '남자' : '여자';
+  const season = SEASON[TIERS.indexOf(tier)];
+  let q = `${who} ${season}코디`;                       // 예: "남자 겨울코디"
+  if (cond.kind === 'rain' || cond.kind === 'storm' || cond.pop >= 60) q = `${who} 비오는날 코디`;
+  else if (cond.kind === 'snow') q = `${who} 눈오는날 코디`;
+  const e = encodeURIComponent(q);
+  const tag = encodeURIComponent(`${who}${season}코디`);
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-  return `<div class="social">
-      <a class="sbtn pin" href="https://www.pinterest.co.kr/search/pins/?q=${pinQ}" target="_blank" rel="noopener">
-        <span class="sico">P</span>핀터레스트${arrow}</a>
-      <a class="sbtn ins" href="https://www.instagram.com/explore/tags/${insTag}/" target="_blank" rel="noopener"
-        title="#${decodeURIComponent(insTag)}"><span class="sico">◎</span>인스타그램${arrow}</a>
-    </div>`;
+  return `<div class="social" title="'${q}' 검색">
+      <a class="sbtn pin" href="https://www.pinterest.co.kr/search/pins/?q=${e}" target="_blank" rel="noopener"><span class="sico">P</span>핀터레스트${arrow}</a>
+      <a class="sbtn mss" href="https://www.musinsa.com/search/snap?keyword=${e}" target="_blank" rel="noopener"><span class="sico">M</span>무신사 스냅${arrow}</a>
+      <a class="sbtn ins" href="https://www.instagram.com/explore/tags/${tag}/" target="_blank" rel="noopener"><span class="sico">◎</span>인스타그램${arrow}</a>
+    </div>
+    <p class="social-q">‘${q}’ 실시간 코디 보기</p>`;
+}
+
+/* ---------- 룩북 갤러리 (단계·성별마다 여러 장) ---------- */
+const gallery = { men: { key: '', i: 0, list: [] }, women: { key: '', i: 0, list: [] } };
+
+function lookPhotos(idx, g, tier) {
+  const list = (window.LOOKBOOK || {})[`t${idx}-${g}`];
+  if (list && list.length) {
+    return list.map((p, k) => ({ src: `img/t${idx}-${g}-${k + 1}.jpg`, id: p.id, name: p.name, tags: p.tags || tier.trend[g] }));
+  }
+  return [{ src: `img/t${idx}-${g}.jpg`, id: PHOTOS[`t${idx}-${g}`], name: tier.look[g], tags: tier.trend[g] }];
+}
+
+function galleryHTML(g) {
+  const { list, i } = gallery[g];
+  const p = list[i];
+  const many = list.length > 1;
+  return `
+    <figure class="look-photo" data-empty="${g === 'men' ? '🧥' : '👜'}">
+      <img src="${p.src}" alt="${p.name}" onerror="this.parentNode.classList.add('noimg');this.remove()">
+      ${p.id ? `<a class="ai-badge" href="https://www.pexels.com/photo/${p.id}/" target="_blank" rel="noopener">PHOTO · PEXELS</a>` : ''}
+      ${many ? `<span class="counter">${i + 1} / ${list.length}</span>
+        <button class="gnav prev" data-nav="-1" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="gnav next" data-nav="1" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>` : ''}
+      <figcaption class="look-cap">
+        <span class="look-g">${g === 'men' ? 'MEN' : 'WOMEN'}</span>
+        <p class="look-name">${p.name}</p>
+        <div class="tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+      </figcaption>
+    </figure>
+    ${many ? `<div class="thumbs">${list.map((q, k) =>
+      `<button class="thumb ${k === i ? 'on' : ''}" data-k="${k}" aria-label="${k + 1}번 사진"><img src="${q.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+}
+
+function showPhoto(g, k) {
+  const G = gallery[g];
+  if (!G.list.length) return;
+  G.i = (k + G.list.length) % G.list.length;
+  const box = $(g + 'Look').querySelector('.gallery');
+  if (box) box.innerHTML = galleryHTML(g);
 }
 
 /* ---------- 렌더 ---------- */
@@ -334,17 +376,10 @@ function renderOutfit() {
   const idx = TIERS.indexOf(tier);
   for (const g of ['men', 'women']) {
     const lookEl = $(g + 'Look');
+    const key = `t${idx}-${g}`;
+    if (gallery[g].key !== key) gallery[g] = { key, i: 0, list: lookPhotos(idx, g, tier) };
     lookEl.innerHTML = `
-      <figure class="look-photo" data-empty="${g === 'men' ? '🧥' : '👜'}">
-        <img src="img/t${idx}-${g}.jpg" alt="${tier.look[g]}" loading="lazy"
-             onerror="this.parentNode.classList.add('noimg');this.remove()">
-        <a class="ai-badge" href="https://www.pexels.com/photo/${PHOTOS[`t${idx}-${g}`]}/" target="_blank" rel="noopener">PHOTO · PEXELS</a>
-        <figcaption class="look-cap">
-          <span class="look-g">${g === 'men' ? 'MEN' : 'WOMEN'}</span>
-          <p class="look-name">${tier.look[g]}</p>
-          <div class="tags">${tier.trend[g].map((t) => `<span>${t}</span>`).join('')}</div>
-        </figcaption>
-      </figure>
+      <div class="gallery">${galleryHTML(g)}</div>
       ${socialLinks(tier, g, cond)}
       <div class="vote" data-g="${g}"></div>`;
   }
@@ -572,6 +607,22 @@ function setGender(g) {
 }
 
 function init() {
+  for (const g of ['men', 'women']) {
+    const el = $(g + 'Look');
+    el.addEventListener('click', (e) => {
+      const nav = e.target.closest('[data-nav]');
+      const th = e.target.closest('[data-k]');
+      if (nav) showPhoto(g, gallery[g].i + Number(nav.dataset.nav));
+      else if (th) showPhoto(g, Number(th.dataset.k));
+    });
+    let x0 = null;
+    el.addEventListener('touchstart', (e) => { if (e.target.closest('.look-photo')) x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) showPhoto(g, gallery[g].i + (dx < 0 ? 1 : -1));
+    });
+  }
   setGender(state.gender);
   $('sensSel').value = String(state.sens);
   $('sensSel').addEventListener('change', (e) => {

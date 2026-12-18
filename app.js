@@ -376,8 +376,10 @@ function renderOutfit() {
   const idx = TIERS.indexOf(tier);
   for (const g of ['men', 'women']) {
     const lookEl = $(g + 'Look');
-    const key = `t${idx}-${g}`;
-    if (gallery[g].key !== key) gallery[g] = { key, i: 0, list: lookPhotos(idx, g, tier) };
+    // 추운 날(체감 11°C 이하) 더위 많이 타는 체질이면 전용 사진 사용
+    const hotList = state.sens > 0 && baseIdx >= 5 && (window.LOOKBOOK_HOT || {})[g];
+    const key = hotList ? `hot-${g}` : `t${idx}-${g}`;
+    if (gallery[g].key !== key) gallery[g] = { key, i: 0, list: hotList || lookPhotos(idx, g, tier) };
     lookEl.innerHTML = `
       <div class="gallery">${galleryHTML(g)}</div>
       ${socialLinks(tier, g, cond)}

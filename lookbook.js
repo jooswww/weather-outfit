@@ -17,3 +17,13 @@ window.LOOKBOOK = {
   "t7-men": [{"id": null, "name": "네이비 하이넥 울코트 + 크로스백", "tags": ["#하이넥코트", "#네이비"], "src": "img/pick-men-1.jpg"}, {"id": null, "name": "그레이 발마칸 코트 + 브라운 와이드 팬츠", "tags": ["#발마칸코트", "#어스톤"], "src": "img/pick-men-2.jpg"}, {"id": null, "name": "브라운 롱코트 + 블랙 터틀넥", "tags": ["#롱코트", "#터틀넥"], "src": "img/pick-men-3.jpg"}, {"id": null, "name": "브라운 오버사이즈 롱코트 + 니트 머플러", "tags": ["#오버핏코트", "#머플러"], "src": "img/pick-men-4.jpg"}, {"id": 6012829, "name": "헤비 울 롱코트 + 체크 머플러", "tags": ["#울코트", "#머플러"], "src": "img/t7-men-1.jpg"}, {"id": 7026418, "name": "베이지 숏패딩 + 비니", "tags": ["#숏패딩", "#비니"], "src": "img/t7-men-2.jpg"}, {"id": 3949032, "name": "블랙 유광 롱패딩 + 조거", "tags": ["#롱패딩", "#올블랙"], "src": "img/t7-men-3.jpg"}, {"id": 16166721, "name": "카키 숏패딩 + 블랙 스키니 + 부츠", "tags": ["#숏패딩", "#부츠"], "src": "img/t7-men-4.jpg"}, {"id": 15902988, "name": "블랙 패딩 + 크로스백", "tags": ["#패딩", "#올블랙"], "src": "img/t7-men-5.jpg"}],
   "t7-women": [{"id": null, "name": "블랙 롱코트 + 버건디 하이넥 니트", "tags": ["#하이넥", "#버건디"], "src": "img/pick-women-1.jpg"}, {"id": null, "name": "차콜 오버사이즈 코트 + 터틀넥", "tags": ["#오버핏코트", "#터틀넥"], "src": "img/pick-women-2.jpg"}, {"id": null, "name": "블랙 발마칸 코트 + 체크 셔츠 + 롱부츠", "tags": ["#발마칸코트", "#롱부츠"], "src": "img/pick-women-3.jpg"}, {"id": null, "name": "부클 하프 코트 + 울 미니스커트", "tags": ["#하프코트", "#부클"], "src": "img/pick-women-4.jpg"}, {"id": 7600411, "name": "그레이 퍼후드 롱패딩 + 머플러", "tags": ["#롱패딩", "#퍼후드"], "src": "img/t7-women-1.jpg"}, {"id": 20573019, "name": "블랙 오버사이즈 롱패딩 + 컴뱃부츠", "tags": ["#롱패딩", "#컴뱃부츠"], "src": "img/t7-women-2.jpg"}, {"id": 16121138, "name": "크림 맥시 롱패딩 + 블랙 부츠", "tags": ["#크림패딩", "#맥시"], "src": "img/t7-women-3.jpg"}, {"id": 19101371, "name": "블랙 숏패딩 + 비니 + 조거", "tags": ["#숏패딩", "#비니"], "src": "img/t7-women-4.jpg"}, {"id": 10625905, "name": "화이트 롱패딩 + 니트 비니", "tags": ["#화이트패딩", "#비니"], "src": "img/t7-women-5.jpg"}],
 };
+
+/* 추운 날 + '더위 많이 탐' 체질 전용 (사용자 제공 사진) */
+window.LOOKBOOK_HOT = {
+  women: [
+    { id: null, src: 'img/hot-women-1.jpg', name: '브라운 하이넥 벨티드 하프코트 + 데님', tags: ['#하이넥코트', '#벨티드'] },
+    { id: null, src: 'img/hot-women-2.jpg', name: '브라운 스탠드칼라 숏코트 + 플리츠 미니 + 롱부츠', tags: ['#숏코트', '#롱부츠'] },
+    { id: null, src: 'img/hot-women-3.jpg', name: '차콜 하이넥 래글런 롱코트 + 블랙 와이드 팬츠', tags: ['#하이넥코트', '#래글런'] },
+    { id: null, src: 'img/hot-women-4.jpg', name: '블랙 발마칸 코트 + 체크 셔츠 + 롱부츠', tags: ['#발마칸코트', '#롱부츠'] },
+  ],
+};

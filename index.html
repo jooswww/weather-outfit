@@ -35,6 +35,17 @@
 
   <main class="page">
 
+    <!-- ===== 서비스 한 줄 소개 ===== -->
+    <section class="intro" aria-label="서비스 소개">
+      <p class="intro-line"><b>날씨 앱</b>처럼 확인하고, <b>패션 매거진</b>처럼 보는 오늘의 코디</p>
+      <ul class="intro-pills">
+        <li>📸 일러스트 대신 실제 사진</li>
+        <li>🔥 2026–27 최신 트렌드</li>
+        <li>🌡️ 체감온도·체질 맞춤</li>
+        <li>🛒 에이블리·29CM·쿠팡 바로 연결</li>
+      </ul>
+    </section>
+
     <!-- ===== HERO: 날씨 + 오늘의 룩 ===== -->
     <section class="hero">
       <!-- 날씨 패널 -->
@@ -113,7 +124,7 @@
       <header class="block-head">
         <p class="eyebrow">Checklist</p>
         <h2>오늘 챙길 아이템</h2>
-        <p class="block-sub">노란색 표시는 날씨 때문에 추가된 아이템이에요</p>
+        <p class="block-sub">아이템을 누르면 에이블리·29CM·쿠팡에서 바로 찾아볼 수 있어요 · 노란색은 날씨 때문에 추가된 아이템</p>
       </header>
       <div class="items-grid">
         <div class="items-col" data-g="men">
@@ -147,6 +158,33 @@
         <ul class="guide" id="guide"></ul>
       </article>
     </section>
+
+    <!-- ===== 왜 만들었나 ===== -->
+    <section class="block about" id="about">
+      <header class="block-head">
+        <p class="eyebrow">Why · 오늘 뭐 입지?</p>
+        <h2>날씨 확인과 코디 고민을 한 번에</h2>
+        <p class="block-sub">매일 날씨 앱을 보고도 결국 “뭐 입지?”를 다시 검색하던 불편함에서 시작했어요</p>
+      </header>
+      <div class="about-compare">
+        <div class="cmp old">
+          <span class="cmp-tag">기존 날씨·코디 앱</span>
+          <div class="cmp-ill" aria-hidden="true">🧍‍♂️👕👖</div>
+          <ul><li>단순한 일러스트 아이콘</li><li>트렌드·핏·색감 정보가 안 보임</li><li>코디는 다시 따로 검색해야 함</li></ul>
+        </div>
+        <div class="cmp-arrow" aria-hidden="true">→</div>
+        <div class="cmp new">
+          <span class="cmp-tag">오늘 뭐 입지?</span>
+          <img src="img/pick-men-2.jpg" alt="실제 사진 코디 예시" loading="lazy">
+          <ul><li>최신 트렌드 실제 사진 코디</li><li>체감온도·체질에 맞춘 추천</li><li>마음에 들면 바로 쇼핑까지</li></ul>
+        </div>
+      </div>
+      <div class="about-steps">
+        <div><b>01</b><span>날씨 확인</span><p>실시간 기온·체감온도·강수확률</p></div>
+        <div><b>02</b><span>실제 사진 코디</span><p>단계·성별별 여러 장의 트렌드 룩</p></div>
+        <div><b>03</b><span>바로 쇼핑</span><p>에이블리·29CM·쿠팡 검색으로 연결</p></div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -162,6 +200,7 @@
         </p>
         <p>날씨 데이터 · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 10분마다 자동 갱신</p>
         <p class="muted">코디 사진 · <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스, 사진 왼쪽 위 배지를 누르면 원본으로 이동) · 일부 겨울 코트 사진은 직접 고른 참고 사진 · 실제 판매 상품이 아닙니다.</p>
+        <p class="muted">쇼핑 링크는 제휴 링크로, 구매 시 일정 수수료를 받을 수 있어요.</p>
       </div>
     </div>
   </footer>
@@ -171,6 +210,7 @@
   <script src="config.js"></script>
   <script src="votes.js"></script>
   <script src="lookbook.js"></script>
+  <script src="shop.js"></script>
   <script src="food.js"></script>
   <script src="app.js"></script>
 </body>

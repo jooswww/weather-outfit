@@ -296,19 +296,13 @@ function galleryHTML(g) {
     ${shopLinks(g, p)}`;
 }
 
-/* ---------- 지금 보는 코디 바로 쇼핑 (에이블리·29CM·쿠팡) ---------- */
+/* ---------- 지금 보는 코디 바로 쇼핑 (에이블리·29CM·쿠팡, shop.js) ---------- */
 function shopLinks(g, p) {
+  if (!window.Shop) return '';
   const who = g === 'men' ? '남자' : '여자';
   const item = (p.tags && p.tags[0] ? p.tags[0] : p.name).replace(/^#/, '');
   const q = `${who} ${item}`;
-  const e = encodeURIComponent(q);
-  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-  return `<div class="social shop" title="'${q}' 검색">
-      <a class="sbtn abl" href="https://m.a-bly.com/search?keyword=${e}" target="_blank" rel="noopener"><span class="sico">a</span>에이블리${arrow}</a>
-      <a class="sbtn c29" href="https://www.29cm.co.kr/store/search?keyword=${e}" target="_blank" rel="noopener"><span class="sico">29</span>29CM${arrow}</a>
-      <a class="sbtn cpg" href="https://www.coupang.com/np/search?q=${e}" target="_blank" rel="noopener"><span class="sico">C</span>쿠팡${arrow}</a>
-    </div>
-    <p class="social-q">‘${q}’ 바로 쇼핑하기</p>`;
+  return `<p class="shop-head">🛒 이 코디 바로 쇼핑 <b>‘${q}’</b></p>${window.Shop.buttons(q)}`;
 }
 
 function showPhoto(g, k) {

@@ -20,6 +20,14 @@ window.LOOKBOOK = {
 
 /* 추운 날 + '더위 많이 탐' 체질 전용 (사용자 제공 사진) */
 window.LOOKBOOK_HOT = {
+  men: [
+    { id: null, src: 'img/hot-men-1.jpg', name: '그레이 니트 카디건 + 블루 셔츠 + 블랙 와이드 팬츠', tags: ['#카디건', '#셔츠레이어드'] },
+    { id: null, src: 'img/hot-men-2.jpg', name: '워싱 블루종 + 블랙 터틀넥 + 와이드 팬츠', tags: ['#블루종', '#터틀넥'] },
+    { id: null, src: 'img/hot-men-3.jpg', name: '버건디 케이블 니트 + 차콜 투턱 와이드 슬랙스', tags: ['#케이블니트', '#와이드슬랙스'] },
+    { id: null, src: 'img/hot-men-4.jpg', name: '블랙 브이넥 니트 레이어드 + 카고 팬츠', tags: ['#브이넥니트', '#카고팬츠'] },
+    { id: null, src: 'img/hot-men-5.jpg', name: '버건디 크루넥 니트 + 그레이 와이드 팬츠', tags: ['#버건디니트', '#와이드팬츠'] },
+    { id: null, src: 'img/hot-men-6.jpg', name: '레더 무스탕 자켓 + 블랙 데님', tags: ['#무스탕', '#레더자켓'] },
+  ],
   women: [
     { id: null, src: 'img/hot-women-1.jpg', name: '브라운 하이넥 벨티드 하프코트 + 데님', tags: ['#하이넥코트', '#벨티드'] },
     { id: null, src: 'img/hot-women-2.jpg', name: '브라운 스탠드칼라 숏코트 + 플리츠 미니 + 롱부츠', tags: ['#숏코트', '#롱부츠'] },
